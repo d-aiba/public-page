@@ -1212,6 +1212,40 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 
 \vspace{20pt}
 
+% さて、本章でこれまで扱ってきた述語変換子の考え方は、圏論の言葉を使うととても見通しがよくなります。そのための準備として、次章では、圏論を用いて情報システムの振舞いをとらえる方法について紹介します。
+
+\clearpage
+
+\subsection*{コラム: プログラムの不動点意味論}
+
+\noindent 不動点については、モデル検査でさかんに使われるようになるよりも以前から、\textgt{領域理論} (domain theory) と呼ばれる分野の中で、これまでにたくさん研究されてきました。そのような古典的な話題について、手短に紹介します。\vspace{10pt}
+
+\noindent まずは例として、カウンター $n$ を1つずつ減らしていく単純なプログラムを考えましょう。\[\mathtt{while}~~n\neq 0~~\mathtt{do}~~n:=n-1\]
+\begin{itemize}
+	\item 入力が $2$ なら、$2\to1\to0$ と進んで、停止する。
+	\item 入力が $-1$ なら、$-1\to-2\to-3\to\cdots$ と進み、いつまでも停止せず、出力は返ってこない。
+\end{itemize}
+% ここで、\textgt{部分関数} (partial function) $h:\Z\rightharpoonup\Z$ を用いて、$h(n)=m$ で「入力 $n$ から実行すると停止して最終的な出力は $m$ である」を表すことにしましょう。
+ここで、\textgt{部分関数} (partial function) を用いて、入出力の関係を以下のように表すことにしましょう。
+\begin{itemize}
+	\item 部分関数 $h:\Z\rightharpoonup\Z$ を用いて、\\ $h(n)=m$ で「入力 $n$ からプログラムを実行すると、最終的に停止して、出力は $m$ である」を表す。\vspace{2pt}
+	\item 部分関数 $g:\Z\rightharpoonup\Z$ を用いて、\\ $g(n)=m$ で「入力 $n$ からwhileループを高々1回だけ実行すると、停止して、出力は $m$ である」を表す。\vspace{2pt}
+	\item 部分関数 $g':\Z\rightharpoonup\Z$ を用いて、\\ $g'(n)=m$ で「入力 $n$ からwhileループを高々2回だけ実行すると、停止して、出力は $m$ である」を表す。
+\end{itemize}
+このとき、部分関数の間の順序 $g\sqsubseteq g'$ を以下のように定義すると、部分関数全体は $\omega$-cpo になります。
+
+\begin{definition}[情報順序]
+	... 
+\end{definition}
+
+\begin{definition}[cpo]
+	... 
+\end{definition}
+
+
+
+\clearpage
+
 さて、本章でこれまで扱ってきた述語変換子の考え方は、圏論の言葉を使うととても見通しがよくなります。そのための準備として、次章では、圏論を用いて情報システムの振舞いをとらえる方法について紹介します。
 
 \clearpage
@@ -6657,7 +6691,7 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 
 \clearpage
 
-\noindent 前ページで見た「圏論的な weakest precondition reasoning」を、以下でより正確に導入します。
+\noindent 前ページで概観した「圏論的な weakest precondition reasoning」を、以下でより正確に導入します。
 
 \begin{definition}[様相] \label{def:modality}
 	$F$ を圏 $\C$ 上のモナドとし、$\Omega$ を圏 $\C$ の対象とする（これを\textgt{真理値領域} (truth value domain) と呼ぶ）。このとき、$F$ に対する $\Omega$ 上の\textgt{様相} (modality) とは、アイレンバーグ-ムーア代数 $\tau\colon F\Omega\to\Omega$ である。つまり、様相 $\tau$ とは、$\C$ の射であって、$\tau\circ\eta_{\Omega}=\id_{\Omega}$ と $\tau\circ\mu_{\Omega}=\tau\circ F\tau$ を満たすものである。\vspace{5pt}
@@ -6710,6 +6744,17 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 
 \clearpage
 
+\begin{proposition}[単調性]
+	以下の3つは同値である。
+	\begin{enumerate}
+		\item 
+		\item 任意の集合 \(X\) に対し、\(\lambda_X^\tau:\Omega^X\to\Omega^{FX},\ p\mapsto\tau\circ Fp\) は単調である。
+		\item 任意の \(F\)-余代数 \(c:X\to FX\) に対し、\(\Phi_c^\tau:\Omega^X\to\Omega^X,\ p\mapsto\tau\circ Fp\circ c\) は単調である。
+	\end{enumerate}
+\end{proposition}
+
+\clearpage
+
 \begin{proposition}[合成性]
 	$wp$ は合成的 (compositional) である。つまり、以下の意味で関手的 (functorial) である。
 	\[wp_\tau\llbracket \id_X \rrbracket = \id_{\Omega^X},\qquad wp_{\tau}\llbracket g \odot f \rrbracket = wp_{\tau}\llbracket f\rrbracket \circ wp_{\tau}\llbracket g\rrbracket\]
@@ -6719,7 +6764,7 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 \begin{proof}
 	以下のような diagram chasing をすれば確かめることができる。
 	\begin{enumerate}
-		\item 恒等射の保存: Kleisli category における恒等射 $\id_X$ は、$\eta_X:X\to FX$ である。$q:X\to \Omega$ をとる。\\ 示したいのは \[wp_\tau\llbracket\id_X\rrbracket(q)=q\] である。ここで、以下の図式を考える。（上の四角は $\eta$ の自然性、下の四角は EM 代数の定義より。）
+		\item 恒等射の保存: Kleisli category における恒等射 $\id_X$ は、$\eta_X:X\to FX$ である。$q:X\to \Omega$ をとる。\\ 示したいのは \[wp_\tau\llbracket\id_X\rrbracket(q)=q\] である。ここで、以下の図式を考える。（上の四角は $\eta$ の自然性、下の三角は EM 代数の定義より。）
 		\begin{center}
 			\begin{tikzcd}
 				X \ar[r,"\eta_X"] \ar[d,"q"'] & FX \ar[d,"Fq"] \\
