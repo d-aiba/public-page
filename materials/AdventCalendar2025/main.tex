@@ -659,7 +659,7 @@ $N$に正の自然数を入力してこのプログラムを実行した後に�
 
 \subsection{完備束と不動点理論への入門}
 
-\noindent ここで少し時間をとって、\textgt{不動点理論} (fixed point theory) に入門しましょう。（これまでのホーア論理や述語変換子の根幹をなす数学的構造を取り出して、ここから先は、program syntax に拠らない議論を展開していきます。）
+\noindent ここで少し時間をとって、\textgt{不動点理論} (fixed point theory) に入門しましょう。これまでのホーア論理や述語変換子の話題の根幹をなす数学的構造を取り出して、ここから先は program syntax に拠らない議論を展開していきます。
 
 \begin{definition}[完備束]
 	... 
@@ -1243,7 +1243,7 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 	である。（各入力 $x$ に対し、$p$ で出力 $y$ が決まっているなら、$q$ でも同じ出力 $y$ が得られる。）
 \end{definition}
 
-\noindent すると、部分関数全体は、この情報順序 $\sqsubseteq$ によって、pointed $\omega$-cpo になります。\\ 
+\noindent すると、部分関数全体 $[X\rightharpoonup Y]$ は、この情報順序 $\sqsubseteq$ によって、pointed $\omega$-cpo になります。\\ 
 （まずは pointed $\omega$-cpo の定義を確認しておきましょう。）
 
 % \noindent pointed $\omega$-cpo と呼ばれるものを定義しましょう。
@@ -1260,6 +1260,8 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 \clearpage
 
 % \noindent 部分関数全体は、情報順序 $\sqsubseteq$ によって、pointed $\omega$-cpo となることを確かめましょう。
+
+\noindent では実際に、部分関数全体 $[X\rightharpoonup Y]$ が pointed $\omega$-cpo となることを確かめましょう。
 
 \begin{proposition}
 	部分関数全体 $[X\rightharpoonup Y]$ は、情報順序 $\sqsubseteq$ に関して、pointed $\omega$-cpo である。\\
@@ -7156,8 +7158,12 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 	\[\nu(\Phi^{\lnot\lnot})\,=\,\lnot(\mu f)\,=\,1-\mu\Phi\] 
 	として得られます。
 	\[\top\;\sqsupseteq\;\Phi^{\lnot\lnot}(\top)\;\sqsupseteq\;(\Phi^{\lnot\lnot})^2(\top)\;\sqsupseteq\;\cdots\cdots\;\sqsupseteq\;\nu(\Phi^{\lnot\lnot})\qquad\qquad(\textrm{in}~[0,1]^{X\times X})\]
-	この述語 $\nu(\Phi^{\lnot\lnot})$ がまさに ``状態どうしの類似度'' を表すものです。
-	% \item 
+	この述語 $\nu(\Phi^{\lnot\lnot})$ がまさに ``状態どうしの類似度'' を表すものです。\vspace{6pt}
+	\item ところで、Wasserstein--Kantorovich duality という双対性が知られています。\\（「輸送コストの最小化問題」を「〇〇の最大化問題」に書き換えることができる！）
+	\begin{center}
+		
+	\end{center}
+	\item この Kantorovich のほうを圏論的に抽象化したものが、\textgt{余稠密持ち上げ} (codensity lifting) です。
 \end{itemize}
 \vspace{30pt}
 
@@ -7189,7 +7195,7 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 	\item 
 	\item 
 \end{itemize}
-とします。このとき、\vspace{-12pt}
+と仮定します。このとき、\vspace{-12pt}
 \begin{multicols}{2}
 	\noindent 右図の状況で、極限 $\Lim D$ は、以下の手順で計算します。
 	\begin{enumerate}
@@ -7233,7 +7239,7 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 
 \clearpage
 
-\noindent 特に、\textgt{余帰納的述語} (coinductive predicate) を考える際には、以下のような final sequence を考えます。\\（スペースの都合上、図式を90度回転させて表示しています。）
+\noindent 特に、\textgt{余帰納的述語} (coinductive predicate) を考える際には、以下のような final sequence を考えます。\\（スペースの都合上、図を90度回転させて載せています。）
 % \begin{itemize}
 % 	\item base category での $F$-final sequence 
 % 	\item 
