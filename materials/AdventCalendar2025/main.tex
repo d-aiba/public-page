@@ -1262,24 +1262,30 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 % \noindent 部分関数全体は、情報順序 $\sqsubseteq$ によって、pointed $\omega$-cpo となることを確かめましょう。
 
 \begin{proposition}
-	部分関数全体 $X\rightharpoonup Y$ は、情報順序 $\sqsubseteq$ に関して、pointed $\omega$-cpo である。\\
+	部分関数全体 $[X\rightharpoonup Y]$ は、情報順序 $\sqsubseteq$ に関して、pointed $\omega$-cpo である。\\
 	（なお、$X$ が空でなく、$Y$ が2つ以上の元を持つなら、これは complete lattice ではない。）
 \end{proposition}
 
 \begin{proof}
 	% まずは、$X\rightharpoonup Y$ が pointed $\omega$-cpo であることを示す：\\
-	最小元 $\bot$ は「どの入力でも未定義な部分関数」である。$p_0\sqsubseteq p_1\sqsubseteq\cdots$ の上限は、グラフの和集合で与える。%なお $\mathrm{graph}$ は $\omega$-連続な写像となる。
+	$\sqsubseteq$ が反射性、推移性、反対称性を満たすことは、集合の包含関係の性質により従う。\\ 
+	最小元 $\bot$ は「どの入力でも未定義な部分関数」とする。$p_0\sqsubseteq p_1\sqsubseteq\cdots$ の上限は、グラフの和集合で与える。%なお $\mathrm{graph}$ は $\omega$-連続な写像となる。
 	\[\mathrm{graph}\left(\bigsqcup_{n<\omega} p_k\right)=\bigcup_{n<\omega}\mathrm{graph}(p_n)\]
 	% このとき、~\\
-	次に、$X\rightharpoonup Y$ が一般には complete lattice ではないことを示す：\\
+	次に、$[X\rightharpoonup Y]$ が一般には complete lattice ではないことを示す：\\
 	...... 
 \end{proof}
 
 
 
-\noindent ここで、冒頭の例において、有限回の実行で確かめられる入出力 $g,g',\cdots$ を集めて、$h$ を構成するやり方を考えましょう。「ループを一段だけ展開する操作」を $F$ と書くことにし、不動点・・・・・・
+\noindent ここで、冒頭の例において、有限回の実行で確かめられる入出力 $g,g',\cdots$ を集めて、$h$ を構成するやり方を考えましょう。まず、「ループを一段だけ展開する操作」を、以下の演算子 $F:[X\rightharpoonup Y]\to [X\rightharpoonup Y]$ で定めます。
+\[F(p)(n)=\begin{cases} 0 & \textrm{if~}n=0 \\ p(n-1) & \textrm{if~}n\neq 0 \end{cases}\]
+そして、この演算子 $F$ の最小不動点 $\mu F$ を構成します。
+\[\bot\;\sqsubseteq\;F(\bot)\;\sqsubseteq\;F^2(\bot)\;\sqsubseteq\;\cdots\;\sqsubseteq\;F^n(\bot)\;\sqsubseteq\;\cdots\;\sqsubseteq\;\mu F\]
+この $\mu F$ が、先ほどの $h$「無限回の実行を経て得られる入出力」に相当します。\vspace{15pt}
 
-\noindent さて、ラムダ計算のモデルを考えてみることにしましょう。
+
+\noindent さて、ここからは\textgt{ラムダ計算のモデル}について考えてみることにしましょう。
 
 \clearpage
 
@@ -5943,8 +5949,8 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 			$\otimes:\C\times\C\to\C$ & mult. & $M\otimes M\xrightarrow{\;m\;}M$ \\
 			$I\in\C$ & unit & $I\xrightarrow{\;e\;}M$ \\
 			\hline
-			$I\otimes X\cong X\cong X\otimes I$ & unit law & \begin{tikzcd}[column sep=15pt] M \ar[rrd,equal] \ar[r,"\cong"] & I\otimes M \ar[r,"e\otimes M"] & M\otimes M \ar[d,"m"] & M\otimes I \ar[l,"M\otimes e"'] & M \ar[l,"\cong"'] \ar[lld,equal] \\ && M && \end{tikzcd}\\
-			$(X\otimes Y)\otimes Z\cong X\otimes(Y\otimes Z)$ & assoc. law & \begin{tikzcd}[row sep=12pt] (M\otimes M)\otimes M \ar[r,"m\otimes M"] \ar[d,"\cong"'] & M\otimes M \ar[dd,"m"] \\ M\otimes(M\otimes M) \ar[d,"M\otimes m"'] & \\ M\otimes M \ar[r] & M \end{tikzcd} \\
+			$I\otimes X\cong X\cong X\otimes I$ & unit law & \begin{tikzcd}[column sep=16pt] M \ar[rrd,equal] \ar[r,"\cong"] & I\otimes M \ar[r,"e\otimes M"] & M\otimes M \ar[d,"m"] & M\otimes I \ar[l,"M\otimes e"'] & M \ar[l,"\cong"'] \ar[lld,equal] \\ && M && \end{tikzcd}\\
+			$(X\otimes Y)\otimes Z\cong X\otimes(Y\otimes Z)$ & assoc. law & \begin{tikzcd}[row sep=16pt] (M\otimes M)\otimes M \ar[r,"m\otimes M"] \ar[d,"\cong"'] & M\otimes M \ar[dd,"m"] \\ M\otimes(M\otimes M) \ar[d,"M\otimes m"'] & \\ M\otimes M \ar[r] & M \end{tikzcd} \\
 			\Xhline{1.0pt} % \hline
 		\end{tabular}
 	\end{center}
@@ -5970,11 +5976,41 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 	\end{itemize}
 \end{example}
 
+\clearpage
+
 \noindent 次に、対称モノイダル圏を定義します。
 
 \begin{definition}[対称モノイダル圏]
 	対称モノイダル圏 (symmetric monoidal category) とは、
+	\begin{itemize}
+		\item モノイダル圏 $(\C,\otimes,I)$ に
+		\item 以下の自然同型 $\sigma$ が備わっており %(``symmetry'') 
+		\[\sigma_{X,Y}:X\otimes Y\xrightarrow{\;\cong\;}Y\otimes X\]
+		\item 以下の2つの条件を満たす
+		\begin{itemize}
+			\item[\bullet~] 対称律: \[\sigma_{Y,X}\circ\sigma_{X,Y}=\id_{X\otimes Y}\]
+			\item[\bullet~] 六角等式 (hexagon equation): 
+			\begin{center}
+				\begin{tikzcd}[column sep=0pt]
+					& X\otimes (Y\otimes Z) \ar[rr,"\sigma_{X,Y\otimes Z}"] &~~~~~~~& (Y\otimes Z)\otimes X \ar[rd,"\alpha_{Y,Z,X}"] & \\
+					(X\otimes Y)\otimes Z \ar[ur,"\alpha_{X,Y,Z}"] \ar[dr,"\sigma_{X,Y}\otimes\id_Z"'] & && & Y\otimes(Z\otimes X) \\
+					& (Y\otimes X)\otimes Z \ar[rr,"\alpha_{Y,X,Z}"'] && Y\otimes(X\otimes Z) \ar[ur,"\id_Y\otimes\sigma_{X,Z}"'] &
+				\end{tikzcd}
+			\end{center}
+		\end{itemize}
+	\end{itemize}
 \end{definition}
+
+\begin{supplement}
+	ちなみに、対称モノイダル圏では以下が成り立つ。（証明略）\vspace{4pt}
+	\begin{center}
+		\begin{tikzcd}[column sep=12pt]
+			X\otimes I \ar[rr,"\sigma_{X,I}"] \ar[rd,"\rho_{X}"'] && I\otimes X \ar[ld,"\lambda_X"] \\
+			& X &
+		\end{tikzcd}
+	\end{center}
+	% 証明: 
+\end{supplement}
 
 \begin{definition}[カルテシアン圏]
 	... 
