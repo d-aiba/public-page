@@ -1270,7 +1270,7 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 
 \begin{proof}
 	% まずは、$X\rightharpoonup Y$ が pointed $\omega$-cpo であることを示す：\\
-	$\sqsubseteq$ が反射性、推移性、反対称性を満たすことは、集合の包含関係の性質により従う。\\ 
+	$\sqsubseteq$ が反射性、推移性、反対称性を満たすことは、定義より、集合の包含関係の性質から従う。\\ 
 	最小元 $\bot$ は「どの入力でも未定義な部分関数」とする。$p_0\sqsubseteq p_1\sqsubseteq\cdots$ の上限は、グラフの和集合で与える。%なお $\mathrm{graph}$ は $\omega$-連続な写像となる。
 	\[\mathrm{graph}\left(\bigsqcup_{n<\omega} p_k\right)=\bigcup_{n<\omega}\mathrm{graph}(p_n)\]
 	% このとき、~\\
@@ -1280,14 +1280,26 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 
 
 
-\noindent ここで、冒頭の例において、有限回の実行で確かめられる入出力 $g,g',\cdots$ を集めて、$h$ を構成するやり方を考えましょう。まず、「ループを一段だけ展開する操作」を、以下の演算子 $F:[X\rightharpoonup Y]\to [X\rightharpoonup Y]$ で定めます。
+\noindent ここで、冒頭のカウンターの例において、有限回の実行で確かめられる入出力 $g,g',\cdots$ を集めて、$h$ を構成する方法を考えましょう。まず、「ループを一段だけ展開する操作」を、以下の演算子 $F:[X\rightharpoonup Y]\to [X\rightharpoonup Y]$ で定めます。
 \[F(p)(n)=\begin{cases} 0 & \textrm{if~}n=0 \\ p(n-1) & \textrm{if~}n\neq 0 \end{cases}\]
 そして、この演算子 $F$ の最小不動点 $\mu F$ を構成します。
 \[\bot\;\sqsubseteq\;F(\bot)\;\sqsubseteq\;F^2(\bot)\;\sqsubseteq\;\cdots\;\sqsubseteq\;F^n(\bot)\;\sqsubseteq\;\cdots\;\sqsubseteq\;\mu F\]
-この $\mu F$ が、先ほどの $h$「無限回の実行を経て得られる入出力」に相当します。\vspace{15pt}
+この $\mu F$ が、先ほどの $h$、つまり「無限回の実行を経て得られる入出力」に相当します。\vspace{15pt}
 
 
-\noindent さて、ここからは\textgt{ラムダ計算のモデル}について考えてみることにしましょう。
+\noindent さて、ここからは、\textgt{型なしラムダ計算 (untyped lambda calculus) のモデル}について考えましょう。\\ まず、型なしラムダ計算の\textgt{項} (term) は、変数 $x$、適用 $tu$、抽象 $\lambda x.\,t$ から作られます。\[\underbracket{~~t~~}_{\textrm{term}}\;::=\;\underbracket{~~x~~}_{\textrm{variable}}\mid \underbracket{~~tu~~}_{\textrm{application}}\mid\underbracket{~~\lambda x.\,t~~}_{\textrm{abstraction}}\]
+基本的な計算規則は、\textgt{$\beta$-変換} ($\beta$-conversion) です。\[(\lambda x.\,t)\,u\;=\;t\,[u/x]\]
+例. 
+\begin{align*}
+	& \Bigl(\bigl(\lambda f.\,\lambda x.\,f(fx)\bigr)\bigl(\lambda x.\,x+1\bigr)\Bigr)\,0 \\
+	&=\Bigl(\lambda x.\bigl(\lambda x.\,x+1\bigr)\bigl(\left(\lambda x.\,x+1\right)\,x\bigr)\Bigr)\,0\\
+	&=\bigl(\lambda y.\,y+1\bigr)\bigl((\lambda z.\,z+1)\,0\bigr)\\
+	&=2
+\end{align*}
+\vspace{40pt}
+
+
+\noindent さて、領域理論に関連する話題として、Scott topology および point-free topology についても触れておきます。
 
 \clearpage
 
@@ -7159,31 +7171,51 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 	として得られます。
 	\[\top\;\sqsupseteq\;\Phi^{\lnot\lnot}(\top)\;\sqsupseteq\;(\Phi^{\lnot\lnot})^2(\top)\;\sqsupseteq\;\cdots\cdots\;\sqsupseteq\;\nu(\Phi^{\lnot\lnot})\qquad\qquad(\textrm{in}~[0,1]^{X\times X})\]
 	この述語 $\nu(\Phi^{\lnot\lnot})$ がまさに ``状態どうしの類似度'' を表すものです。\vspace{6pt}
-	\item ところで、Wasserstein--Kantorovich duality という双対性が知られています。\\（「輸送コストの最小化問題」を「観測値の期待値の差の最大化問題」に置き換えることができる！）
+	\item ところで、``Wasserstein--Kantorovich duality'' という双対性が知られています。\\（「輸送コストの最小化問題」を「観測値の期待値の差の最大化問題」に置き換えることができる！）
 	% \begin{center}
 		% ...
 	% \end{center}
 	% \[\sup_{\substack{q:\,X\to[0,1],\\\textrm{non-expansive}\\\textrm{w.r.t.\;}d}}\;\sum_{x,y}\alpha(x)\cdot\beta(y)\cdot|q(x)-q(y)|\]
 	% \[\sup_{\substack{q:\,X\to[0,1],\\|q(x)-q(y)|\,\leq\,d(x,y)\\\textrm{for all\;}x,y\in X}}\;\left|\sum_{x\in X}\alpha(x)q(x)-\sum_{x\in X}\beta(x)q(x)\right|\]
-	\[\underbracket{\inf_{\substack{\gamma:\;\textrm{coupling}\\\textrm{of}\;\alpha,\beta}\\~\\~}\sum_{x,x'\in X}\gamma(x,x')\cdot d(x,x')}_{\textrm{Wasserstein}} \;=\; \underbracket{\sup_{\substack{q:\,X\to[0,1],\\|q(x)-q(y)|\,\leq\,d(x,y)\\\textrm{for all\;}x,y\in X}}\;\left|\sum_{x\in X}\alpha(x)\cdot q(x)-\sum_{x\in X} \beta(x) \cdot q(x)\right|}_{\textrm{Kantorovich}}\]
+	\[\underbracket{\inf_{\substack{\gamma:\;\textrm{coupling}\\\textrm{of}\;\alpha,\beta\\[7pt]~\color{white}{...}~}}\sum_{x,x'\in X}\gamma(x,x')\cdot d(x,x')}_{\textrm{Wasserstein}} \;=\; \underbracket{\sup_{\substack{q:\,X\to[0,1],\\|q(x)-q(x')|\,\leq\,d(x,x')\\\textrm{for all\;}x,x'\in X}}\;\left|\sum_{x\in X}\alpha(x)\cdot q(x)-\sum_{x\in X} \beta(x) \cdot q(x)\right|}_{\textrm{Kantorovich}}\]
+	なお $q:X\to[0,1]$ は観測 (observation) を表し、$|q(x)-q(x')|\leq d(x,x')$ は非拡大性 (non-expansiveness) と呼ばれ、「whether observation cannot distinguish $x,x'$ $\leq$ inherent difference of $x,x'$」を意味します。
+	\vspace{5pt}
 	\item この Kantorovich のほうを圏論的に抽象化したものが、\textgt{余稠密持ち上げ} (codensity lifting) です。
 	% \[\dot F^{\,\boldsymbol{\Omega},\tau}(R)=\bigsqcap_{\substack{k:X\to\Omega,\\\textrm{``$R$-respecting''}}}(FX\xrightarrow{Fk}F\Omega\xrightarrow{\tau}\Omega)^\ast\,\boldsymbol{\Omega}\]
-	\[\dot F^{\,\boldsymbol{\Omega},\tau}(R)=\bigsqcap_{\substack{(X,R)\overset{k}{\to}(\Omega,\boldsymbol{\Omega})\\\mathrm{in\;}\E}}(FX\xrightarrow{F(pk)}F\Omega\xrightarrow{\;\tau\;}\Omega)^\ast\,\boldsymbol{\Omega}\]
+	\[\dot F^{\,\boldsymbol{\Omega},\tau}(d)=\bigsqcap_{\substack{(X,d)\,\overset{q}{\to}\,(\Omega,\boldsymbol{\Omega})\\\mathrm{in\;}\E}}(FX\xrightarrow{F(pq)}F\Omega\xrightarrow{\;\tau\;}\Omega)^\ast\,\boldsymbol{\Omega}\]
+	補足: 上記の Kantorovich（等式の右辺）は、以下の意味において、余稠密持ち上げの instance になっています。
+	\begin{itemize}
+		\item まず $p:\mathbf{PMet}_1\to\Set$ を考える。（各 $X$ 上の fiber の元は、$X$ 上の $[0,1]$-値の擬距離 (pseudometric)）\\ （$X$ 上の fiber 内での順序は $d_1\sqsubseteq d_2\iff d_2(x,x')\leq d_1(x,x')$ for all $x,x'\in X$ で与えられる）
+		\item 観測値の空間として $(\Omega,\boldsymbol{\Omega})=([0,1],d_{[0,1]})$ を選ぶ。ただし、$d_{[0,1]}(a,b)=|a-b|$ である。\\ （各観測 $q:(X,d)\to([0,1],d_{[0,1]})$ は、非拡大性 $d_{[0,1]}(q(x),q(x'))\leq d(x,x')$ を満たす）
+		\item 関手は $F=\mathcal D$ とし、期待値をとる様相 $\tau:\mathcal D[0,1]\to[0,1]$ を考える。（$\sum_{i} p_i\ket{a_i}\mapsto\sum_{i}p_i a_i$）
+		\item 射 $(\mathcal DX\xrightarrow{\mathcal D(pq)}\mathcal D\Omega\xrightarrow{\tau}\Omega)$ は、確率分布 $\alpha$ から、観測の期待値 $\sum_{x\in X}\alpha(x)\cdot q(x)$ を返す。\\ これに沿って引き戻したうえで、すべての（非拡大な）観測 $q$ について meet $\bigwedge$（数値的には sup）をとる。
+		\vspace{-12pt}
+		% \item 
+		% \item $\dot{\mathcal D}^{d_{[0,1]},\tau}(X,d)=(\mathcal DX,\dot{\mathcal D}_X^{d_{[0,1]},\tau}(d))$
+		% \item 
+	\end{itemize}
+	\begin{center}
+		\begin{tikzcd}
+			& & & \dot{\mathcal D}^{d_{[0,1]}}_X(d) \ar[d,"\rotatebox{-90}{$\sqsubseteq$}"'] \ar[rrd,bend left=15pt] && \\[-8pt]
+			\mathbf{PMet}_1 \ar[d,"p"'] \ar[loop left,"\dot{\mathcal D}^{d_{[0,1]},\tau}",looseness=5] & (X,d) \ar[r,"q"] & ([0,1],d_{[0,1]}) & (\tau\circ\mathcal D(pq))^\ast d_{[0,1]} \ar[rr] && d_{[0,1]}  \\
+			\Set \ar[loop left,"\mathcal D"] & X \ar[r,"pq"'] & {[0,1]} & FX \ar[r,"\mathcal D(pq)"'] & F\Omega \ar[r,"\tau"'] & \Omega
+		\end{tikzcd}
+	\end{center}
 \end{itemize}
 \vspace{30pt}
 
 %%%---
 
 % \subsection*{ここまでのまとめ}
-\begin{screen}
-	\noindent 【ここまでのまとめ】
-	\begin{itemize}
-		\item 
-		\item 
-		\item 
-		\item 
-	\end{itemize}
-\end{screen}
+% \begin{screen}
+% 	\noindent 【ここまでのまとめ】
+% 	\begin{itemize}
+% 		\item 
+% 		\item 
+% 		\item 
+% 		\item 
+% 	\end{itemize}
+% \end{screen}
 
 \clearpage
 
