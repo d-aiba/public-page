@@ -7155,15 +7155,20 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 	% 	\end{tikzcd}
 	% \end{center}
 	そして、この述語変換子の最大不動点 $\nu(\Phi^{\lnot\lnot}):X\times X\to[0,1]$ は、
-	\[\nu(\Phi^{\lnot\lnot})\,=\,\lnot(\mu f)\,=\,1-\mu\Phi\] 
+	\[\nu(\Phi^{\lnot\lnot})\,=\,\lnot(\mu\Phi)\,=\,1-\mu\Phi\] 
 	として得られます。
 	\[\top\;\sqsupseteq\;\Phi^{\lnot\lnot}(\top)\;\sqsupseteq\;(\Phi^{\lnot\lnot})^2(\top)\;\sqsupseteq\;\cdots\cdots\;\sqsupseteq\;\nu(\Phi^{\lnot\lnot})\qquad\qquad(\textrm{in}~[0,1]^{X\times X})\]
 	この述語 $\nu(\Phi^{\lnot\lnot})$ がまさに ``状態どうしの類似度'' を表すものです。\vspace{6pt}
-	\item ところで、Wasserstein--Kantorovich duality という双対性が知られています。\\（「輸送コストの最小化問題」を「〇〇の最大化問題」に書き換えることができる！）
-	\begin{center}
-		
-	\end{center}
+	\item ところで、Wasserstein--Kantorovich duality という双対性が知られています。\\（「輸送コストの最小化問題」を「観測値の期待値の差の最大化問題」に置き換えることができる！）
+	% \begin{center}
+		% ...
+	% \end{center}
+	% \[\sup_{\substack{q:\,X\to[0,1],\\\textrm{non-expansive}\\\textrm{w.r.t.\;}d}}\;\sum_{x,y}\alpha(x)\cdot\beta(y)\cdot|q(x)-q(y)|\]
+	% \[\sup_{\substack{q:\,X\to[0,1],\\|q(x)-q(y)|\,\leq\,d(x,y)\\\textrm{for all\;}x,y\in X}}\;\left|\sum_{x\in X}\alpha(x)q(x)-\sum_{x\in X}\beta(x)q(x)\right|\]
+	\[\underbracket{\inf_{\substack{\gamma:\;\textrm{coupling}\\\textrm{of}\;\alpha,\beta}\\~\\~}\sum_{x,x'\in X}\gamma(x,x')\cdot d(x,x')}_{\textrm{Wasserstein}} \;=\; \underbracket{\sup_{\substack{q:\,X\to[0,1],\\|q(x)-q(y)|\,\leq\,d(x,y)\\\textrm{for all\;}x,y\in X}}\;\left|\sum_{x\in X}\alpha(x)\cdot q(x)-\sum_{x\in X} \beta(x) \cdot q(x)\right|}_{\textrm{Kantorovich}}\]
 	\item この Kantorovich のほうを圏論的に抽象化したものが、\textgt{余稠密持ち上げ} (codensity lifting) です。
+	% \[\dot F^{\,\boldsymbol{\Omega},\tau}(R)=\bigsqcap_{\substack{k:X\to\Omega,\\\textrm{``$R$-respecting''}}}(FX\xrightarrow{Fk}F\Omega\xrightarrow{\tau}\Omega)^\ast\,\boldsymbol{\Omega}\]
+	\[\dot F^{\,\boldsymbol{\Omega},\tau}(R)=\bigsqcap_{\substack{(X,R)\overset{k}{\to}(\Omega,\boldsymbol{\Omega})\\\mathrm{in\;}\E}}(FX\xrightarrow{F(pk)}F\Omega\xrightarrow{\;\tau\;}\Omega)^\ast\,\boldsymbol{\Omega}\]
 \end{itemize}
 \vspace{30pt}
 
