@@ -1294,8 +1294,20 @@ $\omega+1$よりもさらに先で安定 (stabilize) する例もあります。
 	& \Bigl(\bigl(\lambda f.\,\lambda x.\,f(fx)\bigr)\bigl(\lambda x.\,x+1\bigr)\Bigr)\,0 \\
 	&=\Bigl(\lambda x.\bigl(\lambda x.\,x+1\bigr)\bigl(\left(\lambda x.\,x+1\right)\,x\bigr)\Bigr)\,0\\
 	&=\bigl(\lambda y.\,y+1\bigr)\bigl((\lambda z.\,z+1)\,0\bigr)\\
+	&=(\lambda y.\,y+1)\,1 \\
 	&=2
 \end{align*}
+また、\textgt{$\eta$-変換} ($\eta$-conversion) の基本規則は以下の通りです。
+\[\lambda x.\,tx \;=\; t\qquad \textrm{where~}x\notin\mathrm{FV}(t)\]
+例. 
+\begin{align*}
+	% & \lambda f.\,\lambda x.\,\lambda y.\,
+    %    f\,(\lambda z.\,xz)\,xy\\
+	% &= \lambda f.\,\lambda x.\,\lambda y.\,fxxy\\
+	% &= \lambda f.\,\lambda x.\,fxx
+\end{align*}
+型なしラムダ計算においては、項 (term) が関数としても値としても見なされることに注目しましょう。\\ つまり、型なしラムダ計算のモデルを作るには、$D\cong D^D$ という条件を満たすような対象 $D$ が必要です。
+
 \vspace{40pt}
 
 
@@ -7335,6 +7347,14 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 \clearpage
 
 \noindent 
+\begin{large}\textgt{コラム: ファイブレーションと前層・層}\end{large}
+\vspace{5pt}
+
+
+
+\clearpage
+
+\noindent 
 \begin{large}\textgt{コラム: 余代数的様相論理の2種類の流儀について}\end{large}
 \vspace{5pt}
 
@@ -7860,6 +7880,14 @@ $F=A\times(-)$ とします。終余代数は $\langle \mathbf{head},\mathbf{tai
 \end{practice}
 
 \todo[inline]{たぶん $\mu F\cong\nu F$ だけでなく「initial algebra の inverse が final coalgebra」などが必要。}
+
+\begin{answer}
+	\begin{enumerate}
+		\item 
+		\item 
+		\item 
+	\end{enumerate}
+\end{answer}
 
 % \begin{practice}[代数的コンパクト圏における lfp-gfp coincidence]
 % 	... 
